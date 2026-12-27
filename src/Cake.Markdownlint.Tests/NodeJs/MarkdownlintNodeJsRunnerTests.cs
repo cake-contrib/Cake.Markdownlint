@@ -45,6 +45,19 @@
             }
 
             [Fact]
+            public void Ignore_Should_Quote_Each_Exclusion_Separately()
+            {
+                var fixture = new MarkdownlintNodeJsRunnerFixture();
+                fixture.Settings.Ignore.Add("notes.md");
+                fixture.Settings.Ignore.Add("generated docs");
+                fixture.Settings.Ignore.Add("vendor/**/*.md");
+
+                var result = fixture.Run();
+
+                result.Args.ShouldBe("-i \"notes.md\" -i \"generated docs\" -i \"vendor/**/*.md\" \"c:/directory-to-lint\"");
+            }
+
+            [Fact]
             public void OutputFile_Should_Be_Added_If_Settings_Are_Passed()
             {
                 var fixture = new MarkdownlintNodeJsRunnerFixture();

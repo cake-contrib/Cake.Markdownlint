@@ -28,6 +28,18 @@ This addin for the Cake Build Automation System allows you to run [markdownlint]
 
 - [Documentation](https://cake-contrib.github.io/Cake.Markdownlint)
 
+## Ignoring files and directories
+
+Add one entry to `Ignore` for each file, directory, or glob to exclude.
+Each entry is passed to markdownlint-cli as a separate quoted `-i` argument.
+
+```csharp
+var settings = MarkdownlintNodeJsRunnerSettings.ForDirectory("./docs");
+settings.Ignore.Add("docs/generated pages");
+settings.Ignore.Add("**/vendor/**/*.md");
+RunMarkdownlintNodeJs(settings);
+```
+
 ## Discussion
 
 For questions and to discuss ideas & feature requests, use the [GitHub discussions on the Cake GitHub repository](https://github.com/cake-build/cake/discussions), under the [Extension Q&A](https://github.com/cake-build/cake/discussions/categories/extension-q-a) category.

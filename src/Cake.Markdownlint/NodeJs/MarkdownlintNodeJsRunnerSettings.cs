@@ -1,6 +1,7 @@
 ﻿namespace Cake.Markdownlint.NodeJs
 {
     using System;
+    using System.Collections.Generic;
     using Cake.Core;
     using Cake.Core.IO;
     using Cake.Core.Tooling;
@@ -35,6 +36,11 @@
         /// Gets or sets the path to the config file.
         /// </summary>
         public FilePath ConfigFile { get; set; }
+
+        /// <summary>
+        /// Gets the files, directories, or glob patterns to exclude from linting.
+        /// </summary>
+        public ICollection<string> Ignore { get; } = new List<string>();
 
         /// <summary>
         /// Gets or sets the path to the output file.
@@ -86,6 +92,11 @@
             if (this.OutputFile != null)
             {
                 args.AppendSwitchQuoted("-o", this.OutputFile.FullPath);
+            }
+
+            foreach (var pattern in this.Ignore)
+            {
+                args.AppendSwitchQuoted("-i", pattern);
             }
 
             if (this.file != null)
