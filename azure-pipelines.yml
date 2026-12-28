@@ -43,7 +43,10 @@ jobs:
   - bash: |
       set -e
       if ! command -v mono >/dev/null; then
-        brew install mono
+        brew install --cask mono-mdk
+        mono_bin=/Library/Frameworks/Mono.framework/Versions/Current/Commands
+        export PATH="$mono_bin:$PATH"
+        echo "##vso[task.prependpath]$mono_bin"
       fi
       mono --version
     displayName: 'Ensure Mono is available for NuGet.exe'
