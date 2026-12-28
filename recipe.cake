@@ -16,6 +16,10 @@ BuildParameters.SetParameters(
 
 BuildParameters.PrintParameters(Context);
 
+// Use the .NET 6 build of GitVersion on agents with OpenSSL 3.
+ToolSettings.SetToolPreprocessorDirectives(
+    gitVersionGlobalTool: "#tool dotnet:?package=GitVersion.Tool&version=5.12.0");
+
 ToolSettings.SetToolSettings(
     context: Context,
     testCoverageFilter: "+[*]* -[xunit.*]* -[Cake.Core]* -[Cake.Testing]* -[*.Tests]* -[Shouldly]* -[DiffEngine]* -[EmptyFiles]*",
