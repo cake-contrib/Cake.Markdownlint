@@ -10,6 +10,7 @@ BuildParameters.SetParameters(
     repositoryOwner: "cake-contrib",
     repositoryName: "Cake.Markdownlint",
     appVeyorAccountName: "cakecontrib",
+    shouldUseTargetFrameworkPath: false, // All targets use .NET SDK reference packs.
     shouldRunCoveralls: false, // Disabled because it's currently failing
     shouldPostToGitter: false); // Disabled because it's currently failing
 
