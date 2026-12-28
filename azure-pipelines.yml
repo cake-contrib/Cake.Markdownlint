@@ -38,8 +38,18 @@ jobs:
     displayName: 'Cake Build'
 - job: macOS
   pool:
-    vmImage: 'macOS-14'
+    vmImage: 'macOS-15'
   steps:
+  - bash: |
+      set -e
+      if ! command -v mono >/dev/null; then
+        brew install --cask mono-mdk
+        mono_bin=/Library/Frameworks/Mono.framework/Versions/Current/Commands
+        export PATH="$mono_bin:$PATH"
+        echo "##vso[task.prependpath]$mono_bin"
+      fi
+      mono --version
+    displayName: 'Ensure Mono is available for NuGet.exe'
   # .NET 5 required for GitVersion
   - task: UseDotNet@2
     inputs:
@@ -62,8 +72,16 @@ jobs:
     displayName: 'Cake Build'
 - job: Ubuntu
   pool:
-    vmImage: 'ubuntu-20.04'
+    vmImage: 'ubuntu-24.04'
   steps:
+  - bash: |
+      set -e
+      if ! command -v mono >/dev/null; then
+        sudo apt-get update
+        sudo apt-get install -y --no-install-recommends mono-devel
+      fi
+      mono --version
+    displayName: 'Ensure Mono is available for NuGet.exe'
   # .NET 5 required for GitVersion
   - task: UseDotNet@2
     inputs:
